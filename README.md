@@ -282,7 +282,7 @@ Only include transactions where TransactionAmount is greater than 100.
 
 Sort by TransactionAmount in descending order 
 
-* SELECT CustomerTransactionID,CustomerID,TransactionTypeName,TransactionAmount FROM Sales.CustomerTransactions ct JOIN Application.TransactionTypes tt ON ct.CustomerID = tt.TransactionTypeID WHERE ct.TransactionAmount > 100 ORDER BY ct.TransactionAmount DESC;
+SELECT CustomerTransactionID,CustomerID,TransactionTypeName,TransactionAmount FROM Sales.CustomerTransactions ct JOIN Application.TransactionTypes tt ON ct.CustomerID = tt.TransactionTypeID WHERE ct.TransactionAmount > 100 ORDER BY ct.TransactionAmount DESC;
 
 # Question 10 - Customers with More Than One Transaction 
 
@@ -304,4 +304,4 @@ Only show customers with more than one transaction.
 
 Sort by NumberOfTransactions in descending order. 
 
-*SELECT CustomerID, COUNT(CustomerTransactionID) AS NumberOfTransactions FROM Sales.CustomerTransactions GROUP BY CustomerID HAVING COUNT(CustomerTransactionID) > 1 ORDER BY NumberOfTransactions DESC;
+SELECT CustomerID, COUNT(CustomerTransactionID) AS NumberOfTransactions FROM Sales.CustomerTransactions GROUP BY CustomerID HAVING COUNT(CustomerTransactionID) > 1 ORDER BY NumberOfTransactions DESC;
