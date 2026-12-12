@@ -86,7 +86,7 @@ Display:
 
 Sort the results by OrderDate (newest first). 
 
-SELECT OrderID,OrderDate,CustomerName  FROM Sales.Orders o  JOIN Sales.Customers c  ON o.CustomerID = C.CustomerID  WHERE OrderDate > '1-1 2016'  ORDER BY OrderDate DESC;
+SELECT OrderID,OrderDate,CustomerName FROM Sales.Orders o JOIN Sales.Customers c ON o.CustomerID = C.CustomerID WHERE OrderDate > '1-1 2016' ORDER BY OrderDate DESC;
 
 # Question 2 - Expensive Products 
 
@@ -105,6 +105,8 @@ Display:
 - UnitPrice 
 
 Sort by UnitPrice from highest to lowest. 
+
+SELECT StockItemName,UnitPrice FROM Warehouse.StockItems WHERE UnitPrice > 100 ORDER BY UnitPrice DESC;
 
 # Question 3 - Number of Orders per Customer 
 
@@ -125,6 +127,8 @@ Display:
 - NumberOfOrders 
 
 Sort the results from highest to lowest. 
+
+SELECT c.CustomerName,COUNT(o.OrderID) AS NumberOfOrders FROM Sales.Customers c JOIN Sales.Orders o ON c.CustomerID = o.CustomerID GROUP BY c.CustomerName ORDER BY NumberOfOrders DESC;
 
 # Question 4 - Product Price Classification 
 
@@ -152,6 +156,8 @@ Display:
 
 - PriceCategory 
 
+SELECT StockItemName,UnitPrice,CASE WHEN UnitPrice > 100 THEN 'Expensive' WHEN UnitPrice BETWEEN 50 AND 100 THEN 'Medium' ELSE 'Cheap' END AS PriceCategory FROM Warehouse.StockItems;
+
 # Question 5 - Package Sizes Used by More Than 10 Products 
 
 Available Table(s): 
@@ -171,6 +177,8 @@ Display:
 Only show package sizes that are used by more than 10 products. 
 
 Sort by the number of products in descending order. 
+
+SELECT TypicalWeightPerUnit,COUNT (*) AS NumberOfProducts FROM Warehouse.StockItems GROUP BY TypicalWeightPerUnit HAVING COUNT (*) > 10 ORDER BY NumberOfProducts DESC;
 
 # Question 6 - Stock Items and Their Last Stock Take 
 
@@ -196,6 +204,8 @@ Display:
 
 Sort by StockItemName. 
 
+SELECT si.StockItemID,si.StockItemName,QuantityOnHand AS LastStockItemHoldings FROM Warehouse.StockItems si LEFT JOIN Warehouse.StockItemHoldings sh ON si.ColorID = sh.StockItemID ORDER BY si.StockItemName;
+
 # Question 7 - Create a View for Back Orders 
 
 Available Table(s): 
@@ -220,6 +230,8 @@ Display:
 
 Only include orders where PickingCompletedWhen IS NULL. 
 
+CREATE VIEW vwBackOrders AS; SELECT * FROM vwBackOrders; SELECT OrderID,CustomerID,OrderDate,ExpectedDeliveryDate FROM Sales.Orders WHERE PickingCompletedWhen IS NULL;
+
 # Question 8 - Create a View Using a Subquery 
 
 Available Table(s): 
@@ -241,6 +253,8 @@ Display:
 - CreditLimit 
 
 Only include customers whose CreditLimit is greater than the minimum CreditLimit. 
+
+CREATE VIEW vwCustomersWithCreditLimit AS SELECT CustomerID,CustomerName,CreditLimit FROM Sales.Customers WHERE CreditLimit > (SELECT MIN(CreditLimit) FROM Sales.Customers);
 
 # Question 9 - Customer Transactions by Transaction Type 
 
@@ -268,6 +282,8 @@ Only include transactions where TransactionAmount is greater than 100.
 
 Sort by TransactionAmount in descending order 
 
+* SELECT CustomerTransactionID,CustomerID,TransactionTypeName,TransactionAmount FROM Sales.CustomerTransactions ct JOIN Application.TransactionTypes tt ON ct.CustomerID = tt.TransactionTypeID WHERE ct.TransactionAmount > 100 ORDER BY ct.TransactionAmount DESC;
+
 # Question 10 - Customers with More Than One Transaction 
 
 Available Table(s): 
@@ -287,3 +303,5 @@ Display:
 Only show customers with more than one transaction. 
 
 Sort by NumberOfTransactions in descending order. 
+
+*SELECT CustomerID, COUNT(CustomerTransactionID) AS NumberOfTransactions FROM Sales.CustomerTransactions GROUP BY CustomerID HAVING COUNT(CustomerTransactionID) > 1 ORDER BY NumberOfTransactions DESC;
